@@ -6,7 +6,7 @@
 
 use eframe::egui;
 use mold_core::{Address, Edit, ElementKind, Tissue, Value};
-use mold_agent::{Agent, MockAgent};
+use mold_host::Introspector;
 use std::collections::HashMap;
 
 /// The spatial workspace containing app tiles.
@@ -214,12 +214,16 @@ impl MoldGui {
 
             // Zoom with scroll
             if ui.response().hovered() {
-                if let Some(event) = ui.input(|i| {
-                    i.events.iter().find(|e| matches!(e, egui::Event::MouseWheel { unit: egui::MouseWheelUnit::Point, .. })).cloned()
-                }) {
-                    if let egui::Event::MouseWheel { delta, .. } = event {
-                        self.workspace.zoom = (self.workspace.zoom - delta.y * 0.001).clamp(0.5, 2.0);
+                let mut scroll_delta = 0.0;
+                ui.input(|i| {
+                    for e in &i.events {
+                        if let egui::Event::MouseWheel { unit: egui::MouseWheelUnit::Point, delta, .. } = e {
+                            scroll_delta = -delta.y * 0.001;
+                        }
                     }
+                });
+                if scroll_delta != 0.0 {
+                    self.workspace.zoom = (self.workspace.zoom + scroll_delta).clamp(0.5, 2.0);
                 }
             }
         });
@@ -239,7 +243,7 @@ impl MoldGui {
             egui::Color32::from_rgb(15, 23, 42)
         };
         ui.painter().rect_filled(rect, 8.0, bg_color);
-        ui.painter().rect_stroke(rect, 8.0, egui::Stroke::new(1.0, egui::Color32::from_rgb(56, 189, 248)), egui::StrokeKind::Middle);
+        ui.painter().rect_stroke(rect, 8.0, egui::Stroke::new(1.0, egui::Color32::from_rgb(56, 189, 248)));
 
         // Tile header (app name)
         let header_rect = egui::Rect::from_min_size(
@@ -331,11 +335,11 @@ impl MoldGui {
         } else {
             color
         });
-        ui.painter().rect_stroke(node_rect, 4.0, egui::Stroke::new(1.0, egui::Color32::WHITE), egui::StrokeKind::Middle);
+        ui.painter().rect_stroke(node_rect, 4.0, egui::Stroke::new(1.0, egui::Color32::WHITE));
 
         // Truncate label
-        let label: String = el.label.clone().unwrap_or_else(|| format!("{:?}", el.kind));
-        let label = if label.len() > 12 { &label[..12] } else { &label };
+        let label_str = el.label.as_deref().unwrap_or(&format!("{:?}", el.kind)).to_string();
+        let label = if label_str.len() > 12 { &label_str[..12] } else { &label_str };
 
         ui.painter().text(
             node_rect.center(),
@@ -487,6 +491,8 @@ impl MoldGui {
 
     /// Run the AI agent with a goal.
     fn run_agent_goal(&mut self, goal: &str) {
+        use mold_agent::{Agent, MockAgent};
+
         let agent = MockAgent;
 
         if let Some(app_id) = &self.selected_app {

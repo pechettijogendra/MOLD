@@ -3,7 +3,7 @@
 
 fn main() {
     let options = eframe::NativeOptions::default();
-    let _ = eframe::run_native(
+    eframe::run_native(
         "Mold — Running software as a live material",
         options,
         Box::new(|_cc| {

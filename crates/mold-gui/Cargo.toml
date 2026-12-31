@@ -7,13 +7,5 @@ edition = "2021"
 mold-core = { path = "../mold-core" }
 mold-host = { path = "../mold-host" }
 mold-agent = { path = "../mold-agent" }
-eframe = "0.31"
-egui = "0.31"
-serde = { version = "1", features = ["derive"] }
-
-[lib]
-path = "src/lib.rs"
-
-[[bin]]
-name = "mold-gui"
-path = "src/main.rs"
+eframe = "0.29"
+egui = "0.29"
