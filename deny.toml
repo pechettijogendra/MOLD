@@ -1,0 +1,33 @@
+# cargo-deny configuration for Mold
+# Blocks problematic licenses and unknown/crate issues
+
+version = 1
+
+[[licenses]]
+allowed = ["MIT", "Apache-2.0", "BSD-2-Clause", "BSD-3-Clause", "ISC", "Unlicense", "0BSD"]
+denied = ["GPL-*", "LGPL-*", "AGPL-*"]
+# Allow optional/optional-and-later variants
+exception = { allow = ["MIT OR Apache-2.0"] }
+
+[[copyright]]
+# Allow no copyright statement (some crates omit it)
+allowed = ["*"]
+
+[[dependencies]]
+# Allow all dependencies but warn on unknown licenses
+# Deny crates with GPL-family licenses
+denied = { licenses = ["GPL-*", "LGPL-*", "AGPL-*"] }
+
+[[bans]]
+# Ban crates with known vulnerabilities tracked by RustSec
+skip = []
+
+[[vulnerabilities]]
+# Audit database from RustSec
+audit = true
+fix = true
+# Unmaintained crates are a warning, not an error
+unmaintained = "warn"
+# Untracked crates (not on crates.io) are allowed for path deps
+untracked = "allow"
+yanked = "allow"

@@ -1,0 +1,19 @@
+[package]
+name = "mold-gui"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+mold-core = { path = "../mold-core" }
+mold-host = { path = "../mold-host" }
+mold-agent = { path = "../mold-agent" }
+eframe = "0.31"
+egui = "0.31"
+serde = { version = "1", features = ["derive"] }
+
+[lib]
+path = "src/lib.rs"
+
+[[bin]]
+name = "mold-gui"
+path = "src/main.rs"

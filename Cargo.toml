@@ -1,0 +1,23 @@
+[workspace]
+resolver = "2"
+members = [
+  "crates/mold-core",
+  "crates/mold-host",
+  "crates/mold-mcp",
+  "crates/mold-agent",
+  "crates/mold-cli",
+  "crates/mold-plugin-sdk",
+  "crates/mold-plugin-loader",
+  "crates/mold-adapter-demo",
+  "crates/mold-gui",
+]
+
+[workspace.package]
+authors = ["Mold contributors"]
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/mold-run/mold"
+homepage = "https://mold.run"
+documentation = "https://docs.mold.run"
+readme = "README.md"
+keywords = ["mold", "ai", "agents", "mcp", "automation", "desktop", "rust"]
+categories = ["development-tools", "api-bindings", "gui"]

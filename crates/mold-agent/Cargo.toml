@@ -1,0 +1,17 @@
+[package]
+name = "mold-agent"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+mold-core = { path = "../mold-core" }
+mold-host = { path = "../mold-host" }
+clap = { version = "4", features = ["derive"] }
+serde = { version = "1", features = ["derive"] }
+
+[lib]
+path = "src/lib.rs"
+
+[[bin]]
+name = "mold-agent"
+path = "src/main.rs"

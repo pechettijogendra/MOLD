@@ -1,0 +1,13 @@
+[package]
+name = "mold-adapter-demo"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+mold-core = { path = "../mold-core" }
+mold-plugin-sdk = { path = "../mold-plugin-sdk" }
+serde = { version = "1", features = ["derive"] }
+
+[lib]
+crate-type = ["cdylib"]
+path = "src/lib.rs"
